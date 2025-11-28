@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reusable Components Demo</title>
+</head>
+<body>
+
+  <!-- Use the custom components -->
+  <my-input placeholder="Enter your name" color="#333" bgcolor="#eef" ></my-input>
+  <my-input placeholder="Email address" color="#555" bgcolor="#fff" ></my-input>
+
+  <my-card title="Welcome!" content="This is a reusable card component." 
+           bgcolor="#f9f9f9" textcolor="#222" ></my-card>
+
+  <my-card title="Another Card" content="You can pass different content & styles."
+           bgcolor="#222" textcolor="#fff" ></my-card>
+
+  <script>
+    // Define <my-input>
+    class MyInput extends HTMLElement {
+      constructor() {
+        super();
+        this.attachShadow({ mode: 'open' });
+      }
+      connectedCallback() {
+        const placeholder = this.getAttribute('placeholder') || '';
+        const color = this.getAttribute('color') || '#000';
+        const bgcolor = this.getAttribute('bgcolor') || '#fff';
+        this.shadowRoot.innerHTML = `
+          <style>
+            input {
+              padding: 8px 12px;
+              font-size: 14px;
+              color: ${color};
+              background-color: ${bgcolor};
+              border: 1px solid #ccc;
+              border-radius: 4px;
+              outline: none;
+            }
+            input:focus {
+              border-color: #666;
+            }
+          </style>
+          <input type="text" placeholder="${placeholder}" />
+        `;
+      }
+    }
+    customElements.define('my-input', MyInput);
+
+    // Define <my-card>
+    class MyCard extends HTMLElement {
+      constructor() {
+        super();
+        this.attachShadow({ mode: 'open' });
+      }
+      connectedCallback() {
+        const title = this.getAttribute('title') || '';
+        const content = this.getAttribute('content') || '';
+        const bgcolor = this.getAttribute('bgcolor') || '#fff';
+        const textcolor = this.getAttribute('textcolor') || '#000';
+        this.shadowRoot.innerHTML = `
+          <style>
+            .card {
+              background-color: ${bgcolor};
+              color: ${textcolor};
+              border: 1px solid #ddd;
+              border-radius: 6px;
+              padding: 16px;
+              margin: 12px 0;
+              box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            }
+            .card h2 {
+              margin: 0 0 8px;
+              font-size: 18px;
+            }
+            .card p {
+              margin: 0;
+              font-size: 14px;
+              line-height: 1.4;
+            }
+          </style>
+          <div class="card">
+            <h2>${title}</h2>
+            <p>${content}</p>
+          </div>
+        `;
+      }
+    }
+    customElements.define('my-card', MyCard);
+  </script>
+
+</body>
+</html>
